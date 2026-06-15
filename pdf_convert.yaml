@@ -1,0 +1,120 @@
+identity:
+  name: pdf_convert
+  author: fangyong
+  label:
+    en_US: PDF → Markdown
+    zh_Hans: PDF → Markdown
+description:
+  human:
+    en_US: Drop in a scanned or image-only PDF and get back clean, structured Markdown ready for your knowledge base. Powered by PaddleOCR-VL-1.5, with orientation correction, dewarping, layout & table recognition, page-range selection, and optional per-page original-image embedding.
+    zh_Hans: 丢进一个扫描版或纯图片 PDF，即可得到规整、结构化、可直接入库的 Markdown。基于 PaddleOCR-VL-1.5，支持方向校正、去扭曲、版面与表格识别、页码范围选择，并可逐页选嵌原图。
+  llm: Convert a scanned PDF file to Markdown using remote OCR. Returns recognized Markdown text suitable for knowledge base ingestion or traceability review.
+parameters:
+  - name: file
+    type: file
+    required: true
+    label:
+      en_US: PDF File
+      zh_Hans: PDF 文件
+    human_description:
+      en_US: The scanned PDF file to convert to Markdown.
+      zh_Hans: 要转换的扫描版 PDF 文件。
+    llm_description: The PDF file to process with OCR and convert to Markdown.
+    form: llm
+
+  - name: service_url
+    type: string
+    required: false
+    label:
+      en_US: OCR Service URL
+      zh_Hans: OCR 服务地址
+    human_description:
+      en_US: Remote PaddleOCR Gradio service URL. Leave empty to use the built-in default URL.
+      zh_Hans: 远程 PaddleOCR Gradio 服务地址，留空则使用内置默认地址。
+    llm_description: Optional URL for the remote OCR Gradio service endpoint.
+    form: form
+    default: ''
+
+  - name: dpi
+    type: number
+    required: false
+    label:
+      en_US: Render DPI
+      zh_Hans: 渲染分辨率
+    human_description:
+      en_US: PDF page render resolution in DPI. Default is 300. Higher values improve OCR accuracy but increase processing time.
+      zh_Hans: PDF 页面渲染分辨率（DPI），默认 300。越高识别越准，但处理时间越长。
+    llm_description: DPI for rendering PDF pages before OCR. Default is 300. Range 72-600.
+    form: form
+    default: 300
+    min: 72
+    max: 600
+
+  - name: use_orient
+    type: boolean
+    required: false
+    label:
+      en_US: Orientation Correction
+      zh_Hans: 方向校正
+    human_description:
+      en_US: Enable automatic page orientation correction to rotate skewed scans upright.
+      zh_Hans: 开启自动方向校正，将歪斜的扫描页自动转正。
+    llm_description: Whether to apply orientation correction before OCR.
+    form: form
+    default: false
+
+  - name: use_unwarp
+    type: boolean
+    required: false
+    label:
+      en_US: Dewarping
+      zh_Hans: 去扭曲
+    human_description:
+      en_US: Enable dewarping to correct curved or bent document scans caused by binding or folding.
+      zh_Hans: 开启去扭曲，修正因装订、弯曲导致的页面形变。
+    llm_description: Whether to apply dewarping correction before OCR.
+    form: form
+    default: false
+
+  - name: use_layout
+    type: boolean
+    required: false
+    label:
+      en_US: Layout and Table Analysis
+      zh_Hans: 图表与表格解析
+    human_description:
+      en_US: Enable layout analysis for better detection of tables, charts, and multi-column text.
+      zh_Hans: 开启版面分析，更好地识别表格、图表和多栏文本。
+    llm_description: Whether to enable layout analysis for better table and chart recognition.
+    form: form
+    default: true
+
+  - name: embed_images
+    type: boolean
+    required: false
+    label:
+      en_US: Embed Page Images
+      zh_Hans: 嵌入页面原图
+    human_description:
+      en_US: Embed each page as a base64 inline image in the Markdown output for traceability. Default outputs text only, which is better for knowledge bases.
+      zh_Hans: 在 Markdown 中以 base64 内联方式嵌入每页原图，便于溯源核对。默认仅输出文本，更适配知识库。
+    llm_description: Whether to embed page images as base64 data URIs in the Markdown output.
+    form: form
+    default: false
+
+  - name: page_range
+    type: string
+    required: false
+    label:
+      en_US: Page Range
+      zh_Hans: 页码范围
+    human_description:
+      en_US: 'Pages to process. Examples: "1-5" for pages 1 to 5, "2,4,6" for specific pages, "3-" from page 3 to end. Leave empty to process all pages.'
+      zh_Hans: '要处理的页码范围。示例："1-5" 处理第1到5页，"2,4,6" 处理指定页，"3-" 从第3页到末尾。留空处理全部页面。'
+    llm_description: 'Optional page range filter. Examples: "1-5", "2,4,6", "3-". Leave empty for all pages.'
+    form: form
+    default: ''
+
+extra:
+  python:
+    source: pdf_convert.py

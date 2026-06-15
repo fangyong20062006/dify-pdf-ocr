@@ -1,0 +1,5 @@
+dify_plugin>=0.2.0,<0.3.0
+certifi
+PyMuPDF
+Pillow
+gradio_client

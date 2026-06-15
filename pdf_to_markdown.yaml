@@ -1,0 +1,17 @@
+identity:
+  author: fangyong
+  name: pdf_to_markdown
+  label:
+    en_US: Smart PDF to Markdown (OCR · Online)
+    zh_Hans: 智能 PDF 转 Markdown（OCR·在线版）
+  description:
+    en_US: '[Online build] Turn scanned or image-only PDFs into structured, knowledge-base-ready Markdown, powered by PaddleOCR-VL-1.5.'
+    zh_Hans: 【在线版】一步将扫描版或纯图片 PDF 转为结构化、可直接入库的 Markdown，基于 PaddleOCR-VL-1.5。
+  icon: icon.svg
+  tags:
+    - utilities
+extra:
+  python:
+    source: pdf_to_markdown.py
+tools:
+  - pdf_convert.yaml
